@@ -1,0 +1,17 @@
+name: RosiEchoes
+version: '0.1.0'
+main: cn.rosidis.echoes.RosiEchoes
+api-version: '1.21.11'
+description: Personal world events, on-site memory trials and a capped points shop.
+authors: [Rosidis, ChatGPT]
+folia-supported: true
+dependencies:
+  server:
+    RosiStructGPT:
+      load: BEFORE
+      required: false
+      join-classpath: false
+    RosiCodex:
+      load: BEFORE
+      required: false
+      join-classpath: false

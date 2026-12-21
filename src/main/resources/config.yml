@@ -1,0 +1,16 @@
+# All times use the server clock. Daily resets use the specified time zone.
+# 时间以服务端为准。每日限额按下列时区重置。
+zone: Asia/Shanghai
+daily-points: 16
+memory-points: 8
+event-points: 4
+# Minutes between optional personal invitations. Zero disables invitations.
+# 自动邀请间隔（分钟）。0 关闭自动邀请，仍可通过菜单开始。
+invite-minutes: 30
+# Each entry delivers one unmodified vanilla item. Price is in points.
+# 每份为一个普通原版物品。右侧数字为积分价格。
+shop:
+  HEART_OF_THE_SEA: 24
+  ECHO_SHARD: 8
+  ANCIENT_DEBRIS: 32
+  HEAVY_CORE: 96
