@@ -29,3 +29,17 @@
 /skins/
 /music/
 /world*/
+
+# Local server data and migration snapshots
+/public/
+/config/
+/players/
+/worlds/
+/structures/
+/stories/
+/bosses/
+/assets/
+/system/
+/backups/
+/RosiEchoes/
+/RosiStructGPT/

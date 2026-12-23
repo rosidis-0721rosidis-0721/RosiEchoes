@@ -1,5 +1,5 @@
 name: RosiEchoes
-version: '0.1.0'
+version: '0.2.0'
 main: cn.rosidis.echoes.RosiEchoes
 api-version: '1.21.11'
 description: Personal world events, on-site memory trials and a capped points shop.

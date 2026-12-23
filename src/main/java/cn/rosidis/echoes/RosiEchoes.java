@@ -4,6 +4,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 
 import org.bukkit.*;
+import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.event.*;
 import org.bukkit.event.inventory.*;
@@ -30,6 +31,7 @@ public final class RosiEchoes extends JavaPlugin implements Listener {
     private record Offer(Material item, int price) {}
 
     private NamespacedKey key;
+    private YamlConfiguration settings;
     private int cap, memory, event;
     private ZoneId zone;
     private Plugin structures;
@@ -38,13 +40,26 @@ public final class RosiEchoes extends JavaPlugin implements Listener {
 
     @Override
     public void onEnable() {
-        saveDefaultConfig();
+        try {
+            var file = PublicLayout.open(getDataFolder().toPath()).resolve("config/echoes.yml");
+            PublicLayout.installDefault(file, getResource("config.yml"));
+            settings = new YamlConfiguration();
+            settings.load(file.toFile());
+            try (var defaults =
+                    new java.io.InputStreamReader(
+                            Objects.requireNonNull(getResource("config.yml")),
+                            java.nio.charset.StandardCharsets.UTF_8)) {
+                settings.setDefaults(YamlConfiguration.loadConfiguration(defaults));
+            }
+        } catch (java.io.IOException | org.bukkit.configuration.InvalidConfigurationException ex) {
+            throw new IllegalStateException("Failed to initialize RosiEchoes storage", ex);
+        }
         key = new NamespacedKey(this, "points_v1");
-        zone = ZoneId.of(getConfig().getString("zone", "UTC"));
+        zone = ZoneId.of(settings.getString("zone", "UTC"));
         cap = setting("daily-points", 16, 0, 1000);
         memory = setting("memory-points", 8, 0, 1000);
         event = setting("event-points", 4, 0, 1000);
-        var shop = getConfig().getConfigurationSection("shop");
+        var shop = settings.getConfigurationSection("shop");
         if (shop != null)
             for (String name : shop.getKeys(false)) {
                 var item = Material.valueOf(name);
@@ -171,7 +186,7 @@ public final class RosiEchoes extends JavaPlugin implements Listener {
     }
 
     private int setting(String id, int defaultValue, int lo, int hi) {
-        int n = getConfig().getInt(id, defaultValue);
+        int n = settings.getInt(id, defaultValue);
         if (n < lo || n > hi) throw new IllegalArgumentException(id);
         return n;
     }
